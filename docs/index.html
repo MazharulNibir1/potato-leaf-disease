@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potato leaf disease classification · Md. Mazharul Islam Nibir</title>
+<meta name="description" content="Three pretrained CNNs compared on potato early blight, late blight and healthy leaves, with a demo that runs in the browser and a check of the test set.">
+<meta name="theme-color" content="#f1e8de">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="topbar" id="top">
+  <div class="brand">
+    <a class="name" href="#top">potato-leaf-disease</a>
+    <a class="byline" href="https://personalportfoliowebsite-iota.vercel.app/">by Md. Mazharul Islam Nibir</a>
+  </div>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#overlap">Test set check</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="https://github.com/MazharulNibir1/potato-leaf-disease">Code</a></li>
+      <li><a href="#creator">Creator</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="workspace" aria-labelledby="title">
+  <div class="intro">
+    <h1 id="title">Potato leaf disease classification in your browser</h1>
+    <p>One leaf photo in; early blight, late blight or healthy out. A DenseNet121 from a 2024 undergraduate project runs inside this tab, and no photo you open leaves your device.</p>
+  </div>
+  <fieldset>
+    <legend>Six leaves from the test folder, three of them mistakes</legend>
+    <ul id="samples"></ul>
+  </fieldset>
+  <div class="run-line">
+    <label class="file">Use your own photo <input type="file" id="file" accept="image/*"></label>
+    <p id="status" role="status" aria-live="polite">Loading the model...</p>
+  </div>
+  <div class="result" id="result" hidden>
+    <img id="photo" alt="">
+    <div>
+      <p class="answer" id="answer"></p>
+      <ul class="bars" id="bars">
+        <li><span>Early blight</span><span class="value"></span><div class="track"><div class="fill"></div></div></li>
+        <li><span>Healthy</span><span class="value"></span><div class="track"><div class="fill"></div></div></li>
+        <li><span>Late blight</span><span class="value"></span><div class="track"><div class="fill"></div></div></li>
+      </ul>
+      <p class="muted" id="truth"></p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="results" aria-labelledby="results-title">
+  <h2 id="results-title">Results</h2>
+  <div class="columns">
+    <div>
+      <div class="scroll"><table>
+        <caption>Saved models, 1,677 test images</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col" class="num">Parameters</th><th scope="col" class="num">Accuracy</th><th scope="col" class="num">Macro F1</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">VGG16</th><td class="num">21.20 M</td><td class="num">97.7%</td><td class="num">0.976</td></tr>
+          <tr><th scope="row">DenseNet121 (this demo)</th><td class="num">7.56 M</td><td class="num">97.2%</td><td class="num">0.970</td></tr>
+          <tr><th scope="row">ResNet50</th><td class="num">23.89 M</td><td class="num">71.2%</td><td class="num">0.690</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>These scores are too optimistic.</strong> Every test image is a version of a photo that was also in training, as <a href="#overlap">the check below</a> shows, so they do not say how well the models do on new leaves.</p>
+      <p class="source">Between repeated runs, VGG16 scored 95.4 to 97.7%, DenseNet121 95.8 to 97.2%, ResNet50 71.2 to 78.6%.</p>
+    </div>
+    <div>
+      <div class="scroll"><table>
+        <caption>DenseNet121, where it goes wrong</caption>
+        <thead><tr><th scope="col">True class</th><th scope="col" class="num">Said early</th><th scope="col" class="num">Said healthy</th><th scope="col" class="num">Said late</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Early blight</th><td class="num">625</td><td class="num">6</td><td class="num">9</td></tr>
+          <tr><th scope="row">Healthy</th><td class="num">2</td><td class="num">375</td><td class="num">23</td></tr>
+          <tr><th scope="row">Late blight</th><td class="num">4</td><td class="num">3</td><td class="num">630</td></tr>
+        </tbody>
+      </table></div>
+      <p>ResNet50's low score is not a verdict on the architecture. It was given pixels scaled to 0–1, while its pretrained weights expect a different scaling, which is a likely cause.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="overlap" aria-labelledby="overlap-title">
+  <h2 id="overlap-title">The whole test set was also in training</h2>
+  <div class="columns">
+    <div>
+      <p>In 2026 I went back and compared every test image with every training image, by pixels and by the photo ID in the file name. All 1,677 test images are versions of photos that are also in the training folder, and 613 of them are the very same file.</p>
+      <div class="scroll"><table>
+        <caption>How each test image appears in training</caption>
+        <thead><tr><th scope="col">Test class</th><th scope="col" class="num">Identical file</th><th scope="col" class="num">Turned or mirrored</th><th scope="col" class="num">Other version</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Early blight</th><td class="num">314</td><td class="num">326</td><td class="num">0</td></tr>
+          <tr><th scope="row">Healthy</th><td class="num">34</td><td class="num">79</td><td class="num">287</td></tr>
+          <tr><th scope="row">Late blight</th><td class="num">265</td><td class="num">372</td><td class="num">0</td></tr>
+        </tbody>
+      </table></div>
+      <p>"Other version" means the same photo altered in another way, such as shifted colours or a free rotation. The dataset had been enlarged with rotated and flipped copies before it was split into training and test folders. No test photo is left that the models had not seen in some form, so their accuracy on new leaves cannot be recovered from this split. The fix is to split by original photo first, and augment only the training part.</p>
+    </div>
+    <div>
+      <div class="pair">
+        <figure><img src="samples/overlap-train.jpg" alt="A late blight leaf from the training folder" width="256" height="256"><figcaption class="source">Training folder</figcaption></figure>
+        <figure><img src="samples/overlap-test.jpg" alt="The same leaf, turned upside down, from the test folder" width="256" height="256"><figcaption class="source">Test folder: the same photo, turned</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <div class="columns">
+    <div>
+      <p>Each network starts from ImageNet weights, which stay frozen. Only a small classifier on top is trained: 10 epochs requested, Adam, batches of 32 images at 224 × 224. Training ran on a MacBook Pro M3 Pro.</p>
+      <p>For this page the trained DenseNet121 was converted to ONNX, without retraining. ONNX Runtime Web runs it on your processor.</p>
+    </div>
+    <div>
+      <h3>Limits</h3>
+      <ul class="bullets">
+        <li>The test scores are inflated by the overlap above.</li>
+        <li>The images are PlantVillage-style: one leaf on a plain background. Field photos will be harder, and were not tested.</li>
+        <li>A data loader problem left every second epoch empty, so the models trained for five epochs, not ten.</li>
+        <li>There are only three classes. Any other disease, or any other object, still gets one of the three answers.</li>
+        <li>Student project: do not use it to decide how to treat a crop.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="creator" aria-labelledby="creator-title">
+  <h2 id="creator-title">From the creator</h2>
+  <div class="columns">
+    <div>
+      <p>This was a group project for CSE299 Junior Design at North South University in spring 2024, by Mahtab Newaz, Ramisa Lamya and <a href="https://personalportfoliowebsite-iota.vercel.app/">Md. Mazharul Islam Nibir</a>, supervised by Dr. Mohammad Shifat-E-Rabbi. In 2026 Nibir added the test set check, the full test set metrics and this page.</p>
+      <p>Later projects: <a href="https://mazharulnibir1.github.io/brats-seg/">brain tumour segmentation in the browser</a> and <a href="https://hyperspectral-imaging-tissue-segmen.vercel.app/">tissue classification from hyperspectral images</a>.</p>
+    </div>
+    <ul class="links">
+      <li><a href="https://github.com/MazharulNibir1/potato-leaf-disease">The code</a>, MIT</li>
+      <li><a href="https://github.com/MazharulNibir1">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=eqYIQXoAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/mazharul-islam-nibir-497480211/">LinkedIn</a></li>
+      <li><a href="https://personalportfoliowebsite-iota.vercel.app/">Portfolio</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p>Leaf photos: PlantVillage, D. P. Hughes and M. Salathé, <a href="https://arxiv.org/abs/1511.08060">arXiv:1511.08060</a>. Runs on <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a> 1.31.1 (MIT). Type: Albert Sans (<a href="fonts/AlbertSans-OFL.txt">SIL OFL</a>).</p>
+  <p>© 2026 Md. Mazharul Islam Nibir</p>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>

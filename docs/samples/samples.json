@@ -1,0 +1,68 @@
+[
+  {
+    "file": "early-blight.jpg",
+    "title": "A clear early blight",
+    "label": "Early blight",
+    "keras": [
+      0.9996,
+      0.0,
+      0.0004
+    ],
+    "source": "Potato_Early_Blight/524142aa-78fb-4fab-895c-ddb993d07479___RS_Early.B 7435.JPG"
+  },
+  {
+    "file": "late-blight.jpg",
+    "title": "A clear late blight",
+    "label": "Late blight",
+    "keras": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "source": "Potato_Late_Blight/ae20cc4e-fe37-48f0-9566-2d2efc5afd38___RS_LB 4290.JPG"
+  },
+  {
+    "file": "healthy.jpg",
+    "title": "A healthy leaf",
+    "label": "Healthy",
+    "keras": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "source": "Potato_Healthy/750584fd-72e0-45c8-b37c-97208bd559cc___RS_HL 1885_90deg.JPG"
+  },
+  {
+    "file": "early-as-late.jpg",
+    "title": "Early taken for late",
+    "label": "Early blight",
+    "keras": [
+      0.0136,
+      0.0001,
+      0.9863
+    ],
+    "source": "Potato_Early_Blight/93eaec77-3e91-415a-a029-c054a42c18aa___RS_Early.B 8296.JPG"
+  },
+  {
+    "file": "late-as-healthy.jpg",
+    "title": "A missed late blight",
+    "label": "Late blight",
+    "keras": [
+      0.0,
+      0.9623,
+      0.0377
+    ],
+    "source": "Potato_Late_Blight/d3e6cc68-6d84-406f-9e02-b81f8051ecb3___RS_LB 3992.JPG"
+  },
+  {
+    "file": "healthy-as-blight.jpg",
+    "title": "A false alarm",
+    "label": "Healthy",
+    "keras": [
+      0.0,
+      0.0027,
+      0.9973
+    ],
+    "source": "Potato_Healthy/907f26b7-a14f-463f-a41e-f35d6e0f1417___RS_HL 1757.JPG"
+  }
+]
