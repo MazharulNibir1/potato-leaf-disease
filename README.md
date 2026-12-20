@@ -1,3 +1,7 @@
+**CSE299 Junior Design project**, North South University, spring 2024<br>
+**Supervisor:** Dr. Mohammad Shifat-E-Rabbi<br>
+**Group members:** Mahtab Newaz, Ramisa Lamya, Md. Mazharul Islam Nibir
+
 # Potato leaf disease classification
 
 Three ImageNet-pretrained networks, VGG16, ResNet50 and DenseNet121, compared on telling **early blight, late blight and healthy** potato leaves apart. The trained DenseNet121 runs in your web browser, with no server and no upload.
@@ -6,7 +10,7 @@ Three ImageNet-pretrained networks, VGG16, ResNet50 and DenseNet121, compared on
 
 [![The demo page: six sample leaves, the chosen leaf and the model's three class probabilities](docs/samples/demo.jpg)](https://mazharulnibir1.github.io/potato-leaf-disease/)
 
-A group project for CSE299 Junior Design at North South University, spring 2024 ([team](#team)). The models were retrained in 2026 on a new split, and the results below are from those runs.
+The models were retrained in 2026 on a new split, and the results below are from those runs.
 
 ## Results
 
