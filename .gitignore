@@ -5,3 +5,5 @@ node_modules/
 /Dataset/
 /models/
 *.h5
+*.keras
+*.npy
